@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sora 2 - AI Video Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="url(#gradient)"/>
+                    <path d="M12 14L20 10L28 14V26L20 30L12 26V14Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M20 10V20M20 20L28 26M20 20L12 26" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#6366F1"/>
+                            <stop offset="1" stop-color="#8B5CF6"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>Sora 2</h1>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link active">Generate</a>
+                <a href="#" class="nav-link">Gallery</a>
+                <a href="#" class="nav-link">Pricing</a>
+                <button class="btn-secondary">Sign In</button>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Now with Enhanced AI Models
+            </div>
+            <h2 class="hero-title">Create Stunning Videos<br/>with AI Magic</h2>
+            <p class="hero-subtitle">Transform your ideas into professional videos in seconds. Powered by advanced AI technology.</p>
+        </section>
+
+        <!-- Main Generator Section -->
+        <section class="generator">
+            <div class="generator-card">
+                <div class="prompt-section">
+                    <label for="prompt" class="label">
+                        <span>Describe your video</span>
+                        <span class="label-hint">Be creative and detailed</span>
+                    </label>
+                    <textarea
+                        id="prompt"
+                        class="prompt-input"
+                        placeholder="Example: A serene sunset over a mountain lake with birds flying across the sky, cinematic lighting, 4K quality..."
+                        rows="5"
+                    ></textarea>
+
+                    <!-- Settings -->
+                    <div class="settings-grid">
+                        <div class="setting-group">
+                            <label class="label">Duration</label>
+                            <select class="select-input" id="duration">
+                                <option value="3">3 seconds</option>
+                                <option value="5" selected>5 seconds</option>
+                                <option value="10">10 seconds</option>
+                                <option value="15">15 seconds</option>
+                                <option value="30">30 seconds</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-group">
+                            <label class="label">Resolution</label>
+                            <select class="select-input" id="resolution">
+                                <option value="720p">720p HD</option>
+                                <option value="1080p" selected>1080p Full HD</option>
+                                <option value="4k">4K Ultra HD</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-group">
+                            <label class="label">Style</label>
+                            <select class="select-input" id="style">
+                                <option value="realistic" selected>Realistic</option>
+                                <option value="cinematic">Cinematic</option>
+                                <option value="anime">Anime</option>
+                                <option value="abstract">Abstract</option>
+                                <option value="vintage">Vintage</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-group">
+                            <label class="label">Aspect Ratio</label>
+                            <select class="select-input" id="aspect-ratio">
+                                <option value="16:9" selected>16:9 Landscape</option>
+                                <option value="9:16">9:16 Portrait</option>
+                                <option value="1:1">1:1 Square</option>
+                                <option value="21:9">21:9 Ultrawide</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button class="btn-primary" id="generateBtn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 3V17M10 3L6 7M10 3L14 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Generate Video
+                    </button>
+                </div>
+
+                <!-- Progress Section -->
+                <div class="progress-section" id="progressSection" style="display: none;">
+                    <div class="progress-content">
+                        <div class="loader"></div>
+                        <h3 class="progress-title">Generating your video...</h3>
+                        <p class="progress-text" id="progressText">Initializing AI models...</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span class="progress-percentage" id="progressPercentage">0%</span>
+                    </div>
+                </div>
+
+                <!-- Result Section -->
+                <div class="result-section" id="resultSection" style="display: none;">
+                    <div class="result-header">
+                        <h3>Your video is ready!</h3>
+                        <button class="btn-icon" id="newVideoBtn" title="Generate new video">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 10C4 6.68629 6.68629 4 10 4C13.3137 4 16 6.68629 16 10C16 13.3137 13.3137 16 10 16C6.68629 16 4 13.3137 4 10Z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M10 7V10L12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="video-container">
+                        <video id="generatedVideo" class="generated-video" controls></video>
+                        <div class="video-placeholder">
+                            <div class="placeholder-icon">
+                                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="64" height="64" rx="12" fill="#6366F1" opacity="0.1"/>
+                                    <path d="M24 20L44 32L24 44V20Z" fill="#6366F1"/>
+                                </svg>
+                            </div>
+                            <p>Video preview</p>
+                        </div>
+                    </div>
+                    <div class="result-actions">
+                        <button class="btn-secondary" id="downloadBtn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 3V13M10 13L14 9M10 13L6 9M3 17H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Download Video
+                        </button>
+                        <button class="btn-secondary" id="shareBtn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M13 7L17 3M17 3L13 3M17 3V7M10 3H7C5.89543 3 5 3.89543 5 5V15C5 16.1046 5.89543 17 7 17H13C14.1046 17 15 16.1046 15 15V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Example Prompts -->
+            <div class="examples-section">
+                <h3 class="examples-title">Try these example prompts</h3>
+                <div class="examples-grid">
+                    <button class="example-card" data-prompt="A majestic waterfall cascading down mossy rocks in a lush rainforest, rays of sunlight breaking through the canopy, slow motion, cinematic">
+                        <div class="example-icon">🌊</div>
+                        <h4>Nature Scene</h4>
+                        <p>Waterfall in rainforest</p>
+                    </button>
+                    <button class="example-card" data-prompt="Futuristic city at night with neon lights, flying cars zooming between skyscrapers, rain falling, cyberpunk aesthetic, dramatic lighting">
+                        <div class="example-icon">🌃</div>
+                        <h4>Cyberpunk City</h4>
+                        <p>Neon-lit future metropolis</p>
+                    </button>
+                    <button class="example-card" data-prompt="A curious orange tabby cat playing with a ball of yarn in a cozy living room, golden hour lighting, shallow depth of field">
+                        <div class="example-icon">🐱</div>
+                        <h4>Cute Animals</h4>
+                        <p>Cat playing with yarn</p>
+                    </button>
+                    <button class="example-card" data-prompt="Time-lapse of a blooming flower opening its petals, macro photography, vibrant colors, soft bokeh background">
+                        <div class="example-icon">🌸</div>
+                        <h4>Time-lapse</h4>
+                        <p>Blooming flower macro</p>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <h3 class="section-title">Powerful Features</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h4>Lightning Fast</h4>
+                    <p>Generate high-quality videos in seconds with our optimized AI models</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h4>Multiple Styles</h4>
+                    <p>Choose from realistic, cinematic, anime, and more artistic styles</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎬</div>
+                    <h4>Professional Quality</h4>
+                    <p>Create videos up to 4K resolution with cinematic effects</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔧</div>
+                    <h4>Full Control</h4>
+                    <p>Customize duration, resolution, aspect ratio, and more</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Sora 2. Powered by advanced AI technology.</p>
+            <div class="footer-links">
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+                <a href="#">Contact</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
