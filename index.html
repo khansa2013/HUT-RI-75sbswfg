@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sora 2 | AI Video Creation Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <header class="navbar">
+      <div class="logo">Sora<span>2</span></div>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a class="cta" href="#generate">Start Free Trial</a>
+    </header>
+
+    <main>
+      <section class="hero" id="generate">
+        <div class="hero-text">
+          <h1>Create Cinematic Stories With Sora 2</h1>
+          <p>
+            Sora 2 is the next-generation AI director that transforms text prompts
+            into immersive, high-fidelity videos. Craft worlds, choreograph
+            motion, and bring your ideas to life in minutes.
+          </p>
+          <div class="hero-actions">
+            <button class="primary" id="open-studio">Launch Studio</button>
+            <button class="secondary" id="watch-demo">Watch Demo</button>
+          </div>
+          <div class="badge-bar">
+            <div class="badge">4K-ready renders</div>
+            <div class="divider"></div>
+            <div class="badge">Physics-aware motion</div>
+            <div class="divider"></div>
+            <div class="badge">Creative co-pilot</div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <video
+            id="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            src="https://storage.googleapis.com/coverr-main/mp4/Mt_Baker.mp4"
+          ></video>
+          <div class="video-overlay">
+            <div class="overlay-content">
+              <span class="chip">Realtime preview</span>
+              <p>Prompt: "Fog rolls over neon-lit mountain ruins at dawn."</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="generation-console" aria-labelledby="console-title">
+        <div class="console-card">
+          <div class="console-header">
+            <h2 id="console-title">Sora 2 Studio</h2>
+            <span class="status-dot"></span>
+          </div>
+          <form id="prompt-form">
+            <label for="prompt-input">Describe your scene</label>
+            <textarea
+              id="prompt-input"
+              name="prompt"
+              placeholder="e.g. A sweeping drone shot over bioluminescent forests with floating orbs."
+              rows="4"
+              required
+            ></textarea>
+            <div class="console-controls">
+              <div class="controls-group">
+                <label for="duration">Duration</label>
+                <select id="duration" name="duration">
+                  <option value="10">10 seconds</option>
+                  <option value="20" selected>20 seconds</option>
+                  <option value="30">30 seconds</option>
+                </select>
+              </div>
+              <div class="controls-group">
+                <label for="aspect">Aspect</label>
+                <select id="aspect" name="aspect">
+                  <option value="16:9" selected>16 : 9</option>
+                  <option value="9:16">9 : 16</option>
+                  <option value="1:1">1 : 1</option>
+                </select>
+              </div>
+              <div class="controls-group">
+                <label for="style">Style</label>
+                <select id="style" name="style">
+                  <option value="cinematic" selected>Cinematic</option>
+                  <option value="animated">Animated</option>
+                  <option value="documentary">Documentary</option>
+                  <option value="abstract">Abstract</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="primary full">Generate Video</button>
+          </form>
+          <div id="generation-feedback" class="console-feedback" aria-live="polite"></div>
+        </div>
+        <div class="console-preview" id="console-preview" hidden>
+          <video
+            controls
+            loop
+            src="https://samplelib.com/lib/preview/mp4/sample-5s.mp4"
+          ></video>
+          <div class="preview-meta">
+            <span class="chip">Ultra • 4K</span>
+            <span class="chip">Motion-level guidance</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <h2>Why Creators Choose Sora 2</h2>
+        <div class="feature-grid">
+          <article class="feature">
+            <h3>Physics-Aware Simulation</h3>
+            <p>
+              Our dynamics engine models particles, cloth, fluids, and lighting in
+              tandem, so your worlds feel grounded and cinematic.
+            </p>
+          </article>
+          <article class="feature">
+            <h3>Multimodal Story Control</h3>
+            <p>
+              Blend text, sketches, audio beats, and reference footage to guide
+              every frame with precision.
+            </p>
+          </article>
+          <article class="feature">
+            <h3>Iterate in Real Time</h3>
+            <p>
+              Edit prompts mid-render and branch timelines. Sora 2 adapts on the
+              fly without re-rendering entire sequences.
+            </p>
+          </article>
+          <article class="feature">
+            <h3>Enterprise-Grade Security</h3>
+            <p>
+              Keep IP protected with on-prem deployment, audit trails, and content
+              provenance verification baked in.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="workflow" id="workflow">
+        <h2>Direct, Iterate, Release</h2>
+        <div class="timeline">
+          <div class="timeline-step">
+            <span class="step-index">01</span>
+            <h3>Dream It</h3>
+            <p>
+              Describe your vision with natural language or upload references.
+              Sora 2 parses tone, pacing, and cinematic intent.
+            </p>
+          </div>
+          <div class="timeline-step">
+            <span class="step-index">02</span>
+            <h3>Shape It</h3>
+            <p>
+              Adjust camera paths, lighting, and character beats in the timeline
+              editor. Watch changes materialize instantly.
+            </p>
+          </div>
+          <div class="timeline-step">
+            <span class="step-index">03</span>
+            <h3>Release It</h3>
+            <p>
+              Export in 4K, package LUTs, and handoff to your team with production
+              notes, version history, and AI-assisted shot lists.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery" id="gallery">
+        <h2>Fresh Cuts From The Studio</h2>
+        <div class="gallery-grid">
+          <figure class="gallery-card">
+            <video
+              src="https://storage.googleapis.com/coverr-main/mp4/Mt_Baker.mp4"
+              autoplay
+              loop
+              muted
+              playsinline
+            ></video>
+            <figcaption>"An ocean of clouds over ancient ruins"</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <video
+              src="https://storage.googleapis.com/coverr-main/mp4/Snow_Landscape.mp4"
+              autoplay
+              loop
+              muted
+              playsinline
+            ></video>
+            <figcaption>"Lone traveler crossing hyperreal sunlit tundra"</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <video
+              src="https://storage.googleapis.com/coverr-main/mp4/Night_Traffic.mp4"
+              autoplay
+              loop
+              muted
+              playsinline
+            ></video>
+            <figcaption>"Neon rain soaked street ballet"</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <video
+              src="https://storage.googleapis.com/coverr-main/mp4/Milky_Way.mp4"
+              autoplay
+              loop
+              muted
+              playsinline
+            ></video>
+            <figcaption>"Galactic bloom over crystalline desert"</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="pricing" id="pricing">
+        <h2>Flexible Plans For Every Team</h2>
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <h3>Creator</h3>
+            <p class="price">$39<span>/mo</span></p>
+            <ul>
+              <li>Up to 30 renders / month</li>
+              <li>Standard resolution output</li>
+              <li>Prompt-to-video timeline editor</li>
+              <li>Community support</li>
+            </ul>
+            <button class="secondary">Start Trial</button>
+          </article>
+          <article class="pricing-card highlight">
+            <h3>Studio</h3>
+            <p class="price">$129<span>/mo</span></p>
+            <ul>
+              <li>Unlimited 4K rendering</li>
+              <li>Realtime branching previews</li>
+              <li>Collaboration spaces for teams</li>
+              <li>Advanced motion control</li>
+            </ul>
+            <button class="primary">Upgrade</button>
+          </article>
+          <article class="pricing-card">
+            <h3>Enterprise</h3>
+            <p class="price">Custom</p>
+            <ul>
+              <li>Dedicated deployment</li>
+              <li>SOC2 & content provenance</li>
+              <li>Fine-tuned domain models</li>
+              <li>White-glove onboarding</li>
+            </ul>
+            <button class="secondary">Talk To Sales</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-banner">
+        <div>
+          <h2>Ready To Direct With AI?</h2>
+          <p>
+            Join the filmmakers, studios, and storytellers shaping the next wave of
+            imagination with Sora 2.
+          </p>
+        </div>
+        <button class="primary" id="book-demo">Book A Live Demo</button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <div class="logo footer-logo">Sora<span>2</span></div>
+          <p>
+            Human creativity, amplified. Generate vivid, production-ready video in
+            the time it takes to write a story.
+          </p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#workflow">Workflow</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Docs</a></li>
+            <li><a href="#">API</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Sora Labs. All rights reserved.</span>
+        <div class="socials">
+          <a href="#" aria-label="Twitter">Twitter</a>
+          <a href="#" aria-label="YouTube">YouTube</a>
+          <a href="#" aria-label="Discord">Discord</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal" id="demo-modal" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true">
+        <button class="modal-close" id="close-modal" aria-label="Close demo">×</button>
+        <h2>Watch Sora 2 In Action</h2>
+        <p>
+          Experience how Sora 2 translates a prompt into a fully-rendered scene in
+          under 60 seconds.
+        </p>
+        <video
+          controls
+          src="https://storage.googleapis.com/coverr-main/mp4/Golden_Forest.mp4"
+        ></video>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
